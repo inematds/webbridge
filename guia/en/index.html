@@ -487,6 +487,16 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 .lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
 
 /* só as cenas deste guia */
+.an{margin:22px 0}
+.an-col{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.an-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.an-cx{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);min-width:0;align-self:stretch;overflow-wrap:anywhere}
+.an-cx>div{margin-top:8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:.92rem}
+.an-cx>div.util{border-color:var(--fill);font-weight:700}
+.an-seta{font-size:1.6rem;color:var(--amb-t);font-weight:800}
+.scan.an .ruido[data-at]{opacity:1}
+.scan.an .ruido[data-at].on{opacity:.3;text-decoration:line-through}
+@media(max-width:640px){.an-col,.an-tres{grid-template-columns:minmax(0,1fr)}.an-seta{justify-self:center;transform:rotate(90deg)}}
 #importantes .questao:first-of-type{margin-top:36px}
 </style>
 </head>
@@ -531,6 +541,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">What this kit is for</p>
 <p class="frase"><strong>You want your AI agents to read the web through a single path, without each one fetching everything again.</strong> This free kit does three things:</p>
@@ -547,6 +559,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
 <section id="quem"><div class="wrap">
 <p class="kicker">Where to start</p>
 <h2>Pick the sentence that sounds like you</h2>
@@ -557,6 +571,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <a class="mp" href="#parte-3"><img alt="Person using two AI agents, at home" height="507" loading="lazy" src="../assets/quem-3.jpg" width="760"><span class="mp-n">3 · Reuse</span><b>“The same page again?”</b><span class="mp-d">You use two agents, and both read the same sources.</span></a>
 </div>
 </div></section>
+
+
 
 
 
@@ -588,6 +604,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 3 parts</p>
 <h2>What can your agent ask for?</h2>
@@ -598,19 +616,36 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
 <article class="parte" id="parte-1" aria-labelledby="p1h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p1h">How does the agent read a page?</h3>
-<p class="resposta">It hands over the address and gets back <b>only the main text</b>, with headings, links, and tables, plus the name and date when the page gives them. Menus and ads tend to be left out.</p>
-</div><figure><img alt="A page crowded with blocks turns into a clean sheet" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
+<p class="resposta">It hands over the address and gets back <b>only the main text</b>, with headings, links and tables, plus the name and date when the page gives them. Menus and ads tend to be left out.</p>
+</div><figure><img alt="A page full of blocks turns into a clean sheet" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
+<div class="scan an an1" data-cena="5" data-ms="900"><div class="ctl"><span>The page becomes clean text</span><button type="button" data-btn>Pause</button></div>
+<div class="an-col">
+<div class="an-cx"><p class="lbl">How the page arrives</p>
+<div class="ruido" data-at="2">Menu · Sign in · Search</div>
+<div class="ruido" data-at="2">Ad</div>
+<div class="util">Web scraping</div>
+<div class="ruido" data-at="3">Cookie notice</div>
+<div class="ruido" data-at="3">Footer and buttons</div></div>
+<div class="an-seta" data-at="3" aria-hidden="true">→</div>
+<div class="an-cx" data-at="4"><p class="lbl">What the agent gets</p>
+<div class="util">Web scraping</div>
+<div data-at="4">main text</div>
+<div data-at="5">links and tables</div></div>
+</div>
+</div>
 <div class="lab">
-<h4>Change the address and see the answer</h4>
-<div class="ops" data-grupo role="group" aria-label="Which address the agent asks for"><button type="button" data-ver="artigo">A public article</button><button type="button" data-ver="busca">A Google search</button><button type="button" data-ver="casa">A device in your home</button><button type="button" data-ver="js">A page that only shows up with JavaScript</button></div>
+<h4>Change the address and see the response</h4>
+<div class="ops" data-grupo role="group" aria-label="Which address the agent requests"><button type="button" data-ver="artigo">A public article</button><button type="button" data-ver="busca">A Google search</button><button type="button" data-ver="casa">A device in your home</button><button type="button" data-ver="js">A page that only shows up with JavaScript</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="artigo"><h5>Clean text arrives</h5><p>The Wikipedia article on web scraping came back with its title, text, links, and tables.</p></div>
-<div class="cx" data-caso="busca"><h5>Refused</h5><p><code>Erro: Página recusada pelo robots.txt.</code> (Error: Page refused by robots.txt.)<br>The site says programs shouldn't visit that part, and WebBridge obeys.</p></div>
-<div class="cx" data-caso="casa"><h5>Refused</h5><p><code>Erro: O endereço deve apontar para uma rede pública.</code> (Error: The address must point to a public network.)<br>WebBridge doesn't open addresses on your network; the agent's other tools still work there.</p></div>
-<div class="cx" data-caso="js"><h5>You may get nothing</h5><p><code>Sem texto principal no HTML recebido (a página pode depender de JavaScript).</code> (No main text in the HTML received (the page may depend on JavaScript).)<br>JavaScript is what builds certain pages inside the browser, and this version doesn't open one.</p></div>
+<div class="cx" data-caso="artigo"><h5>Clean text comes back</h5><p>The Wikipedia article on web scraping came back with its title, text, links and tables.</p></div>
+<div class="cx" data-caso="busca"><h5>Refused</h5><p><code>Erro: Página recusada pelo robots.txt.</code> (Erro: Página recusada pelo robots.txt.)<br>The site says programs shouldn't visit that part, and WebBridge obeys.</p></div>
+<div class="cx" data-caso="casa"><h5>Refused</h5><p><code>Erro: O endereço deve apontar para uma rede pública.</code> (Erro: O endereço deve apontar para uma rede pública.)<br>WebBridge doesn't open addresses on your network. The agent's other tools still work.</p></div>
+<div class="cx" data-caso="js"><h5>Nothing may come back</h5><p><code>Sem texto principal no HTML recebido (a página pode depender de JavaScript).</code> (Sem texto principal no HTML recebido (a página pode depender de JavaScript).)<br>JavaScript is what builds some pages inside the browser, and this version doesn't open one.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">How to do it</p>
@@ -619,28 +654,38 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><div><h5>You ask the AI</h5><p>“Read this address with WebBridge and tell me what it says.”</p></div><div><h5>What shows up</h5><p>The text of the page. On the first read, it tells you it came from the site.</p></div><div><h5>If it goes wrong</h5><p>The message starts by giving the reason. Don't keep pushing a site that refuses.</p></div></li>
 </ol>
 <div class="quiz"><h4>Check that it's clear</h4>
-<p>Marina asks the agent for a page that sits behind a login. What should Marina expect?</p>
-<div class="ops"><button type="button" data-q="ok|Right. WebBridge visits as a stranger: it doesn't sign in with Marina's account.">It doesn't sign in with Marina's account</button><button type="button" data-q="No: it doesn't store or type passwords.">It uses the password saved in the browser</button><button type="button" data-q="No: this version doesn't even open a browser.">It opens the browser and clicks</button></div>
+<p>Marina asks the agent for a page that's behind a login. What should they expect?</p>
+<div class="ops"><button type="button" data-q="ok|Right. WebBridge visits as a stranger: it doesn't sign in with your account.">It doesn't sign in with their account</button><button type="button" data-q="No: it doesn't store or type passwords.">It uses the password saved in the browser</button><button type="button" data-q="No: this version doesn't even open a browser.">It opens the browser and clicks</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Dig deeper</h4>
-<details><summary>What else does it refuse?</summary><p>Files that aren't pages (a PDF, for example), responses over 4 MB, sites that take more than 20 seconds, ports other than the usual web ones, and addresses with a username and password in them.</p></details>
-<details><summary>Can the text it reads boss the agent around?</summary><p>The tool warns that what comes back is outside data, never an order. That warning helps, but it's no guarantee: check before you let the agent act on what it read.</p></details>
+<details><summary>What else does it refuse?</summary><p>Files that aren't pages (a PDF, for example), responses over 4 MB, sites that take more than 20 seconds, ports other than the usual web ones and addresses with a username and password in them.</p></details>
+<details><summary>Can the text it reads give the agent orders?</summary><p>The tool warns that what comes back is outside data, never an order. That warning helps, but it's no guarantee: check before you let the agent act on what it read.</p></details>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> asking someone to cut out just the news story and leave the ads behind.</p>
+<p class="analogia"><b>Like in everyday life:</b> asking someone to cut out just the news story from the paper and leave the ads behind.</p>
 <p class="guarde"><span>Remember this</span> It reads what's public and refuses what it shouldn't visit.</p>
 </article>
 
 <article class="parte" id="parte-2" aria-labelledby="p2h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p2h">How do you know what a site has?</h3>
-<p class="resposta">Many sites publish an index: the sitemap (list of pages) or the feed (list of what's new). <b>WebBridge reads that index</b> and returns the addresses, without clicking around the site.</p>
+<p class="resposta">Many sites publish an index: the sitemap (a list of pages) or the feed (a list of what's new). <b>WebBridge reads that index</b> and returns the addresses, without clicking around the site.</p>
 </div><figure><img alt="A map of pages connected by lines of light" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
+<div class="scan an an2" data-cena="5" data-ms="900"><div class="ctl"><span>The site's index becomes a list</span><button type="button" data-btn>Pause</button></div>
+<div class="an-col">
+<div class="an-cx" data-at="1"><p class="lbl">The site publishes</p><div class="util">sitemap</div><div>the index of inema.club</div></div>
+<div class="an-seta" data-at="2" aria-hidden="true">→</div>
+<div class="an-cx"><p class="lbl">The agent gets, asking for 3</p>
+<div data-at="3">inema.club/</div>
+<div data-at="4">inema.club/en/</div>
+<div data-at="5">inema.club/es/</div></div>
+</div>
+</div>
 <div class="lab">
 <h4>Change the site and see the list</h4>
 <div class="ops" data-grupo role="group" aria-label="What the site is like"><button type="button" data-ver="com">Publishes an index</button><button type="button" data-ver="sem">Publishes nothing</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="com"><h5>You get the list of addresses</h5><p>In the test with inema.club, asking for 3 returned 3 pages, each with its date.</p></div>
-<div class="cx" data-caso="sem"><h5>You get a notice</h5><p><code>Nenhum sitemap ou feed legível.</code> (No readable sitemap or feed.)<br>Then the agent needs an address you already know.</p></div>
+<div class="cx" data-caso="com"><h5>You get the list of addresses</h5><p>In the test with inema.club, asking for 3, it returned 3 pages with the date of each one.</p></div>
+<div class="cx" data-caso="sem"><h5>You get a warning</h5><p><code>Nenhum sitemap ou feed legível.</code> (No readable sitemap or feed.)<br>Then the agent needs an address you already know.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">How to do it</p>
@@ -649,50 +694,53 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><div><h5>You ask the AI</h5><p>“Use WebBridge to list the pages on this site and read the two newest ones.”</p></div><div><h5>What shows up</h5><p>Addresses, with title and date when the site provides them. Up to 100 by default, 500 at most.</p></div><div><h5>If it goes wrong</h5><p>No index means no list. Give it a direct address.</p></div></li>
 </ol>
 <div class="quiz"><h4>Check that it's clear</h4>
-<p>Paulo wants to find everyone on the whole internet who is talking about a topic. Will listing pages work?</p>
-<div class="ops"><button type="button" data-q="ok|Right. The list comes from a site you choose. Searching the internet isn't available here yet.">No: it lists one site at a time</button><button type="button" data-q="No: this version can't search the internet.">Yes, it searches everything</button><button type="button" data-q="No: it doesn't use search engines.">Yes, it asks Google</button></div>
+<p>Paulo wants to find who is talking about a topic across the whole internet. Will listing pages work?</p>
+<div class="ops"><button type="button" data-q="ok|Right. The list comes from a site you choose. Internet search doesn't exist here yet.">No: it lists one site at a time</button><button type="button" data-q="No: this version has no internet search.">Yes, it searches everything</button><button type="button" data-q="No: it doesn't query search engines.">Yes, it asks Google</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Dig deeper</h4>
-<details><summary>Where does it look for the index?</summary><p>At the address you gave, in what the site's robots.txt lists, and in the most common places. If the index points to other indexes, it follows some of them.</p></details>
-<details><summary>Is the list saved too?</summary><p>No. The cache in this version covers pages that were read. The list is fetched with every request.</p></details>
+<details><summary>Where does it look for the index?</summary><p>At the address you gave, in what the site's robots.txt declares, and in the most common places. If the index points to other indexes, it follows some of them.</p></details>
+<details><summary>Is the list saved too?</summary><p>No. The cache in this version works for pages that were read; the list is fetched on every request.</p></details>
 </div>
 <p class="analogia"><b>Like in everyday life:</b> checking a book's table of contents before opening a chapter.</p>
 <p class="guarde"><span>Remember this</span> First the index, then the reading.</p>
 </article>
 
-
-
-
-
 <article class="parte" id="parte-3" aria-labelledby="p3h">
 <div class="p-topo"><div>
-<h3 class="p-tit" id="p3h">How does one agent use what another has read?</h3>
-<p class="resposta">Each page that's read is saved in a file on this computer. <b>Anyone who asks for the same address within 1 hour gets the copy</b>, whether it's the same agent or another one connected to the same WebBridge.</p>
-</div><figure><img alt="Two laptops get the same sheet of paper stored in a drawer" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
+<h3 class="p-tit" id="p3h">How does one agent reuse what another one read?</h3>
+<p class="resposta">Each page that gets read is saved in a file on this computer. <b>Anyone who asks for the same address within 1 hour gets the copy</b>, whether it's the same agent or another one connected to the same WebBridge.</p>
+</div><figure><img alt="Two laptops receive the same sheet of paper kept in a drawer" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
+<div class="scan an an3" data-cena="5" data-ms="900"><div class="ctl"><span>The second agent gets the copy</span><button type="button" data-btn>Pause</button></div>
+<div class="an-tres">
+<div class="an-cx" data-at="1"><p class="lbl">Agent 1 asks</p><div>goes to the site</div><div class="util" data-at="2">came from the site</div></div>
+<div class="an-cx" data-at="3"><p class="lbl">On this computer</p><div class="util">saved copy</div><div>good for 1 hour</div></div>
+<div class="an-cx" data-at="4"><p class="lbl">Agent 2 asks</p><div>same address</div><div class="util" data-at="5">came from the saved copy</div></div>
+</div>
+</div>
 <div class="lab">
 <h4>Change the second request and see where the page comes from</h4>
-<div class="ops" data-grupo role="group" aria-label="When and how the second request arrives"><button type="button" data-ver="logo">Minutes later</button><button type="button" data-ver="tarde">After 1 hour</button><button type="button" data-ver="nova">Asking for a new copy</button><button type="button" data-ver="outro">On another computer</button></div>
+<div class="ops" data-grupo role="group" aria-label="When and how the second request comes"><button type="button" data-ver="logo">Minutes later</button><button type="button" data-ver="tarde">After 1 hour</button><button type="button" data-ver="nova">Asking for a new copy</button><button type="button" data-ver="outro">On another computer</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="logo"><h5>Comes from the cache</h5><p>The reply says it came from the saved copy and how many seconds ago that copy was made.</p></div>
-<div class="cx" data-caso="tarde"><h5>Downloads again</h5><p>The copy expired. The 1-hour limit can be changed with each request.</p></div>
-<div class="cx" data-caso="nova"><h5>Downloads again</h5><p>You asked for an age of zero: the program goes to the site and replaces the saved copy.</p></div>
+<div class="cx" data-caso="logo"><h5>Comes from the cache</h5><p>The reply tells you it came from the saved copy and how many seconds ago that copy was made.</p></div>
+<div class="cx" data-caso="tarde"><h5>Downloads again</h5><p>The copy expired. You can change the 1-hour limit on each request.</p></div>
+<div class="cx" data-caso="nova"><h5>Downloads again</h5><p>You asked for age zero: the program goes to the site and replaces the saved copy.</p></div>
 <div class="cx" data-caso="outro"><h5>Downloads again</h5><p>The cache doesn't go to the cloud. Each computer has its own.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">How to do it</p>
 <h4 class="faca-t">The second agent gets the page without downloading it</h4></div>
 <ol class="faz">
-<li><div><h5>You ask the AI</h5><p>“Register WebBridge in my agents and read the same page in two of them.”</p></div><div><h5>What you see</h5><p>“Came from the site” on the first read and “came from the saved copy” on the second. We saw this in the terminal; it hasn't been tested inside real agents yet.</p></div><div><h5>If something goes wrong</h5><p>If both reads came from the site, check that they use the same kit and the same user account.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Register WebBridge in my agents and read the same page in two of them.”</p></div><div><h5>What you see</h5><p>“Came from the site” on the first read and “came from the saved copy” on the second. We saw this in the terminal; it hasn't been tested inside real agents yet.</p></div><div><h5>If it goes wrong</h5><p>If both reads came from the site, check that they use the same kit and the same user.</p></div></li>
 </ol>
 <div class="quiz"><h4>Check that it's clear</h4>
 <p>The news story changed ten minutes ago, and Lia read the page half an hour ago. What should Lia do?</p>
-<div class="ops"><button type="button" data-q="ok|Right. An age of zero means fetch it again.">Ask for a new copy</button><button type="button" data-q="No: the copy is still good for another half hour.">Ask again, without saying anything</button><button type="button" data-q="No need: just ask for an age of zero.">Reinstall the kit</button></div>
+<div class="ops"><button type="button" data-q="ok|Right. Age zero tells it to fetch the page again.">Ask for a new copy</button><button type="button" data-q="No: the copy is still good for another half hour.">Ask again without saying anything</button><button type="button" data-q="No need: just ask for age zero.">Reinstall the kit</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Dig deeper</h4>
 <details><summary>What about the same text at two addresses?</summary><p>The program compares the text and tells you when it matches the text from another address already saved.</p></details>
-<details><summary>Can you tell if it's working?</summary><p>Yes. The kit counts the reads: how many came from the cache, how many succeeded, and the average time.</p></details>
+<details><summary>Can you see if it's working?</summary><p>Yes. The kit counts the reads: how many came from the cache, how many worked, and the average time.</p></details>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> the photocopy that's already on the desk: nobody goes back to the library until it gets old.</p>
+<p class="analogia"><b>Like in everyday life:</b> the photocopy that's already on the desk: no one goes back to the library until it gets old.</p>
 <p class="guarde"><span>Remember this</span> Same computer, same address, less than 1 hour: it's ready to go.</p>
 </article>
 
@@ -703,6 +751,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <tr><th>3 · Reuse</th><td data-c="You give">the same address</td><td data-c="You get">the saved copy</td></tr>
 </tbody></table></div></div>
 </div></section>
+
+
 
 
 
@@ -755,11 +805,15 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 <!-- SEM-IA: o código não chama nenhum modelo de IA nem API paga (webbridge/*.py só usa a web e um banco local) -->
 
+
+
 <section id="quanto-custa"><div class="wrap">
 <p class="kicker">How much it costs</p>
 <h2>The kit is free and doesn't charge per use</h2>
 <p class="sub">WebBridge doesn't use AI or any paid service to read. You need a computer with internet. To have an agent make requests, you also need the subscription it already requires (check the price on the official website). The text the agent receives counts toward its usage limit.</p>
 </div></section>
+
+
 
 
 
@@ -790,6 +844,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
 <section id="kit"><div class="wrap">
 <p class="kicker">What's in the kit</p>
 <h2>Everything you get, in one list</h2>
@@ -809,6 +865,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ul></div>
 </div>
 </div></section>
+
+
 
 
 
@@ -842,9 +900,13 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>Watch the project on video</h2>
+
+
 
 
 
@@ -873,6 +935,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Questions</p>
 <h2>Questions before you start</h2>
@@ -884,6 +948,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <details><summary>Where did the project come from?</summary><p>From the INEMA WebBridge proposal. The reader with network protection came from another INEMA project, <a href="https://github.com/inematds/pagina-limpa" target="_blank" rel="noopener">pagina-limpa</a>.</p></details>
 </div>
 </div></div></section>
+
+
 
 
 

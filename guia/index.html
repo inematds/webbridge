@@ -487,6 +487,16 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 .lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
 
 /* só as cenas deste guia */
+.an{margin:22px 0}
+.an-col{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.an-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.an-cx{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);min-width:0;align-self:stretch;overflow-wrap:anywhere}
+.an-cx>div{margin-top:8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:.92rem}
+.an-cx>div.util{border-color:var(--fill);font-weight:700}
+.an-seta{font-size:1.6rem;color:var(--amb-t);font-weight:800}
+.scan.an .ruido[data-at]{opacity:1}
+.scan.an .ruido[data-at].on{opacity:.3;text-decoration:line-through}
+@media(max-width:640px){.an-col,.an-tres{grid-template-columns:minmax(0,1fr)}.an-seta{justify-self:center;transform:rotate(90deg)}}
 #importantes .questao:first-of-type{margin-top:36px}
 </style>
 </head>
@@ -588,6 +598,21 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <h3 class="p-tit" id="p1h">Como o agente lê uma página?</h3>
 <p class="resposta">Ele entrega o endereço e recebe <b>só o texto principal</b>, com títulos, links e tabelas, mais o nome e a data quando a página informa. Menu e propaganda tendem a ficar de fora.</p>
 </div><figure><img alt="Uma página cheia de blocos vira uma folha limpa" height="505" loading="lazy" src="assets/parte-1.jpg" width="900"></figure></div>
+<div class="scan an an1" data-cena="5" data-ms="900"><div class="ctl"><span>A página vira texto limpo</span><button type="button" data-btn>Pausar</button></div>
+<div class="an-col">
+<div class="an-cx"><p class="lbl">Como a página chega</p>
+<div class="ruido" data-at="2">Menu · Entrar · Buscar</div>
+<div class="ruido" data-at="2">Anúncio</div>
+<div class="util">Web scraping</div>
+<div class="ruido" data-at="3">Aviso de cookies</div>
+<div class="ruido" data-at="3">Rodapé e botões</div></div>
+<div class="an-seta" data-at="3" aria-hidden="true">→</div>
+<div class="an-cx" data-at="4"><p class="lbl">O que o agente recebe</p>
+<div class="util">Web scraping</div>
+<div data-at="4">texto principal</div>
+<div data-at="5">links e tabelas</div></div>
+</div>
+</div>
 <div class="lab">
 <h4>Mude o endereço e veja a resposta</h4>
 <div class="ops" data-grupo role="group" aria-label="Que endereço o agente pede"><button type="button" data-ver="artigo">Um artigo público</button><button type="button" data-ver="busca">Uma busca do Google</button><button type="button" data-ver="casa">Um aparelho da sua casa</button><button type="button" data-ver="js">Página que só aparece com JavaScript</button></div>
@@ -620,6 +645,16 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <h3 class="p-tit" id="p2h">Como saber o que um site tem?</h3>
 <p class="resposta">Muitos sites publicam um índice: o sitemap (lista de páginas) ou o feed (lista de novidades). <b>O WebBridge lê esse índice</b> e devolve os endereços, sem sair clicando pelo site.</p>
 </div><figure><img alt="Um mapa de páginas ligadas por linhas de luz" height="505" loading="lazy" src="assets/parte-2.jpg" width="900"></figure></div>
+<div class="scan an an2" data-cena="5" data-ms="900"><div class="ctl"><span>O índice do site vira uma lista</span><button type="button" data-btn>Pausar</button></div>
+<div class="an-col">
+<div class="an-cx" data-at="1"><p class="lbl">O site publica</p><div class="util">sitemap</div><div>o índice de inema.club</div></div>
+<div class="an-seta" data-at="2" aria-hidden="true">→</div>
+<div class="an-cx"><p class="lbl">O agente recebe, pedindo 3</p>
+<div data-at="3">inema.club/</div>
+<div data-at="4">inema.club/en/</div>
+<div data-at="5">inema.club/es/</div></div>
+</div>
+</div>
 <div class="lab">
 <h4>Mude o site e veja a lista</h4>
 <div class="ops" data-grupo role="group" aria-label="Como é o site"><button type="button" data-ver="com">Publica um índice</button><button type="button" data-ver="sem">Não publica nada</button></div>
@@ -650,6 +685,13 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <h3 class="p-tit" id="p3h">Como um agente aproveita o que o outro leu?</h3>
 <p class="resposta">Cada página lida fica num arquivo neste computador. <b>Quem pedir o mesmo endereço em até 1 hora recebe a cópia</b>, seja o mesmo agente ou outro ligado ao mesmo WebBridge.</p>
 </div><figure><img alt="Dois notebooks recebem a mesma folha guardada numa gaveta" height="505" loading="lazy" src="assets/parte-3.jpg" width="900"></figure></div>
+<div class="scan an an3" data-cena="5" data-ms="900"><div class="ctl"><span>O segundo agente pega a cópia</span><button type="button" data-btn>Pausar</button></div>
+<div class="an-tres">
+<div class="an-cx" data-at="1"><p class="lbl">Agente 1 pede</p><div>vai ao site</div><div class="util" data-at="2">veio do site</div></div>
+<div class="an-cx" data-at="3"><p class="lbl">Neste computador</p><div class="util">cópia guardada</div><div>vale 1 hora</div></div>
+<div class="an-cx" data-at="4"><p class="lbl">Agente 2 pede</p><div>mesmo endereço</div><div class="util" data-at="5">veio da cópia guardada</div></div>
+</div>
+</div>
 <div class="lab">
 <h4>Mude o segundo pedido e veja de onde vem a página</h4>
 <div class="ops" data-grupo role="group" aria-label="Quando e como vem o segundo pedido"><button type="button" data-ver="logo">Minutos depois</button><button type="button" data-ver="tarde">Depois de 1 hora</button><button type="button" data-ver="nova">Pedindo cópia nova</button><button type="button" data-ver="outro">Em outro computador</button></div>

@@ -487,6 +487,16 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 .lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
 
 /* só as cenas deste guia */
+.an{margin:22px 0}
+.an-col{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.an-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.an-cx{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);min-width:0;align-self:stretch;overflow-wrap:anywhere}
+.an-cx>div{margin-top:8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:.92rem}
+.an-cx>div.util{border-color:var(--fill);font-weight:700}
+.an-seta{font-size:1.6rem;color:var(--amb-t);font-weight:800}
+.scan.an .ruido[data-at]{opacity:1}
+.scan.an .ruido[data-at].on{opacity:.3;text-decoration:line-through}
+@media(max-width:640px){.an-col,.an-tres{grid-template-columns:minmax(0,1fr)}.an-seta{justify-self:center;transform:rotate(90deg)}}
 #importantes .questao:first-of-type{margin-top:36px}
 </style>
 </head>
@@ -531,6 +541,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">Para qué sirve este kit</p>
 <p class="frase"><strong>Quieres que tus agentes de IA lean la web por un solo camino, sin que cada uno vuelva a buscar todo.</strong> Este kit gratuito hace tres cosas:</p>
@@ -547,6 +559,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
 <section id="quem"><div class="wrap">
 <p class="kicker">Por dónde empezar</p>
 <h2>Elige la frase que va contigo</h2>
@@ -557,6 +571,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <a class="mp" href="#parte-3"><img alt="Persona que usa dos agentes de IA, en casa" height="507" loading="lazy" src="../assets/quem-3.jpg" width="760"><span class="mp-n">3 · Reutilizar</span><b>“¿Otra vez la misma página?”</b><span class="mp-d">Usas dos agentes y los dos leen las mismas fuentes.</span></a>
 </div>
 </div></section>
+
+
 
 
 
@@ -588,6 +604,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
 <section id="jeitos"><div class="wrap">
 <p class="kicker">Las 3 partes</p>
 <h2>¿Qué puede pedir tu agente?</h2>
@@ -598,25 +616,42 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
 <article class="parte" id="parte-1" aria-labelledby="p1h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p1h">¿Cómo lee una página el agente?</h3>
-<p class="resposta">Entrega la dirección y recibe <b>solo el texto principal</b>, con títulos, enlaces y tablas, además del nombre y la fecha cuando la página los informa. Los menús y la publicidad suelen quedar fuera.</p>
+<p class="resposta">Entrega la dirección y recibe <b>solo el texto principal</b>, con títulos, enlaces y tablas, además del nombre y la fecha cuando la página los indica. El menú y la publicidad suelen quedar fuera.</p>
 </div><figure><img alt="Una página llena de bloques se convierte en una hoja limpia" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
+<div class="scan an an1" data-cena="5" data-ms="900"><div class="ctl"><span>La página se convierte en texto limpio</span><button type="button" data-btn>Pausar</button></div>
+<div class="an-col">
+<div class="an-cx"><p class="lbl">Cómo llega la página</p>
+<div class="ruido" data-at="2">Menú · Entrar · Buscar</div>
+<div class="ruido" data-at="2">Anuncio</div>
+<div class="util">Web scraping</div>
+<div class="ruido" data-at="3">Aviso de cookies</div>
+<div class="ruido" data-at="3">Pie de página y botones</div></div>
+<div class="an-seta" data-at="3" aria-hidden="true">→</div>
+<div class="an-cx" data-at="4"><p class="lbl">Lo que recibe el agente</p>
+<div class="util">Web scraping</div>
+<div data-at="4">texto principal</div>
+<div data-at="5">enlaces y tablas</div></div>
+</div>
+</div>
 <div class="lab">
 <h4>Cambia la dirección y mira la respuesta</h4>
 <div class="ops" data-grupo role="group" aria-label="Qué dirección pide el agente"><button type="button" data-ver="artigo">Un artículo público</button><button type="button" data-ver="busca">Una búsqueda de Google</button><button type="button" data-ver="casa">Un aparato de tu casa</button><button type="button" data-ver="js">Página que solo aparece con JavaScript</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="artigo"><h5>Llega el texto limpio</h5><p>El artículo de Wikipedia sobre web scraping volvió con título, texto, enlaces y tablas.</p></div>
+<div class="cx" data-caso="artigo"><h5>Llega el texto limpio</h5><p>El artículo de Wikipedia sobre web scraping llegó con título, texto, enlaces y tablas.</p></div>
 <div class="cx" data-caso="busca"><h5>Rechazado</h5><p><code>Erro: Página recusada pelo robots.txt.</code> (Error: Página rechazada por robots.txt.)<br>El sitio dice que los programas no deben visitar esa parte, y WebBridge obedece.</p></div>
 <div class="cx" data-caso="casa"><h5>Rechazado</h5><p><code>Erro: O endereço deve apontar para uma rede pública.</code> (Error: La dirección debe apuntar a una red pública.)<br>WebBridge no abre direcciones de tu red; las otras herramientas del agente siguen funcionando.</p></div>
-<div class="cx" data-caso="js"><h5>Puede que no llegue nada</h5><p><code>Sem texto principal no HTML recebido (a página pode depender de JavaScript).</code> (No hay texto principal en el HTML recibido (la página puede depender de JavaScript).)<br>JavaScript es lo que arma ciertas páginas dentro del navegador, y esta versión no abre ninguno.</p></div>
+<div class="cx" data-caso="js"><h5>Puede que no llegue nada</h5><p><code>Sem texto principal no HTML recebido (a página pode depender de JavaScript).</code> (Sin texto principal en el HTML recibido (la página puede depender de JavaScript).)<br>JavaScript es lo que arma ciertas páginas dentro del navegador, y esta versión no abre ninguno.</p></div>
 </div>
 </div>
-<div class="faca-cab"><p class="kicker">Cómo se hace</p>
+<div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">Un artículo en texto limpio en tu conversación</h4></div>
 <ol class="faz">
-<li><div><h5>Le pides a la IA</h5><p>“Lee esta dirección con WebBridge y dime qué afirma.”</p></div><div><h5>Aparece</h5><p>El texto de la página. En la primera lectura, informa que vino del sitio.</p></div><div><h5>Si algo sale mal</h5><p>El mensaje empieza diciendo el motivo. No insistas con un sitio que rechaza.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Lee esta dirección con WebBridge y dime qué afirma.”</p></div><div><h5>Aparece</h5><p>El texto de la página. En la primera lectura, indica que vino del sitio.</p></div><div><h5>Si algo sale mal</h5><p>El mensaje empieza diciendo el motivo. No insistas con un sitio que se niega.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
 <p>Marina le pide al agente una página que está detrás de un inicio de sesión. ¿Qué se puede esperar?</p>
@@ -624,7 +659,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Más a fondo</h4>
 <details><summary>¿Qué más rechaza?</summary><p>Archivos que no son páginas (un PDF, por ejemplo), respuestas de más de 4 MB, sitios que tardan más de 20 segundos, puertos distintos de los comunes de la web y direcciones con usuario y contraseña incluidos.</p></details>
-<details><summary>¿El texto leído puede dar órdenes al agente?</summary><p>La herramienta avisa que lo que vuelve es un dato de afuera, nunca una orden. Ese aviso ayuda, pero no garantiza nada: revisa antes de dejar que el agente actúe según lo que leyó.</p></details>
+<details><summary>¿El texto leído puede dar órdenes al agente?</summary><p>La herramienta avisa que lo que devuelve son datos de afuera, nunca órdenes. Ese aviso ayuda, pero no garantiza nada: revisa antes de dejar que el agente actúe según lo que leyó.</p></details>
 </div>
 <p class="analogia"><b>Como en el día a día:</b> pedirle a alguien que recorte solo el reportaje del periódico y deje los anuncios.</p>
 <p class="guarde"><span>Recuerda esto</span> Lee lo que es público y rechaza lo que no debe visitar.</p>
@@ -632,9 +667,19 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 <article class="parte" id="parte-2" aria-labelledby="p2h">
 <div class="p-topo"><div>
-<h3 class="p-tit" id="p2h">¿Cómo saber qué hay en un sitio?</h3>
-<p class="resposta">Muchos sitios publican un índice: el sitemap (lista de páginas) o el feed (lista de novedades). <b>WebBridge lee ese índice</b> y te devuelve las direcciones, sin andar haciendo clic por el sitio.</p>
+<h3 class="p-tit" id="p2h">¿Cómo saber qué tiene un sitio web?</h3>
+<p class="resposta">Muchos sitios publican un índice: el sitemap (lista de páginas) o el feed (lista de novedades). <b>WebBridge lee ese índice</b> y te devuelve las direcciones, sin andar haciendo clic por todo el sitio.</p>
 </div><figure><img alt="Un mapa de páginas unidas por líneas de luz" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
+<div class="scan an an2" data-cena="5" data-ms="900"><div class="ctl"><span>El índice del sitio se convierte en una lista</span><button type="button" data-btn>Pausar</button></div>
+<div class="an-col">
+<div class="an-cx" data-at="1"><p class="lbl">El sitio publica</p><div class="util">sitemap</div><div>el índice de inema.club</div></div>
+<div class="an-seta" data-at="2" aria-hidden="true">→</div>
+<div class="an-cx"><p class="lbl">El agente recibe, al pedir 3</p>
+<div data-at="3">inema.club/</div>
+<div data-at="4">inema.club/en/</div>
+<div data-at="5">inema.club/es/</div></div>
+</div>
+</div>
 <div class="lab">
 <h4>Cambia el sitio y mira la lista</h4>
 <div class="ops" data-grupo role="group" aria-label="Cómo es el sitio"><button type="button" data-ver="com">Publica un índice</button><button type="button" data-ver="sem">No publica nada</button></div>
@@ -646,53 +691,56 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="faca-cab"><p class="kicker">Cómo se hace</p>
 <h4 class="faca-t">La lista de páginas de un sitio, para elegir qué leer</h4></div>
 <ol class="faz">
-<li><div><h5>Se lo pides a la IA</h5><p>“Haz con WebBridge una lista de las páginas de este sitio y lee las dos más nuevas.”</p></div><div><h5>Aparece</h5><p>Direcciones, con título y fecha cuando el sitio los informa. Hasta 100 por defecto, 500 como máximo.</p></div><div><h5>Si algo falla</h5><p>Sin índice no hay lista. Pasa una dirección directa.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Haz con WebBridge una lista de las páginas de este sitio y lee las dos más nuevas.”</p></div><div><h5>Aparece</h5><p>Direcciones, con título y fecha cuando el sitio los informa. Hasta 100 de forma predeterminada, máximo 500.</p></div><div><h5>Si algo sale mal</h5><p>Sin índice no hay lista. Pasa una dirección directa.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
-<p>Paulo quiere encontrar, en todo internet, quién habla de un tema. ¿Sirve hacer la lista de páginas?</p>
-<div class="ops"><button type="button" data-q="ok|Correcto. La lista es de un sitio que tú indicas. Aquí todavía no existe la búsqueda en internet.">No: hace la lista de un sitio a la vez</button><button type="button" data-q="No: esta versión no tiene búsqueda en internet.">Sí, busca en todo</button><button type="button" data-q="No: no consulta buscadores.">Sí, le pregunta a Google</button></div>
+<p>Paulo quiere encontrar, en todo internet, quién habla de un tema. ¿Le sirve hacer una lista de páginas?</p>
+<div class="ops"><button type="button" data-q="ok|Correcto. La lista es de un sitio que tú indicas. Aquí todavía no existe la búsqueda en internet.">No: lista un sitio a la vez</button><button type="button" data-q="No: esta versión no tiene búsqueda en internet.">Sí, busca en todo</button><button type="button" data-q="No: no consulta buscadores.">Sí, le pregunta a Google</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Más a fondo</h4>
-<details><summary>¿Dónde busca el índice?</summary><p>En la dirección que diste, en lo que declara el robots.txt del sitio y en los lugares más comunes. Si el índice apunta a otros índices, sigue algunos de ellos.</p></details>
-<details><summary>¿La lista también queda guardada?</summary><p>No. El caché de esta versión sirve para las páginas leídas; la lista se busca en cada pedido.</p></details>
+<details><summary>¿Dónde busca el índice?</summary><p>En la dirección que diste, en la que declara el archivo robots.txt del sitio y en los lugares más comunes. Si el índice apunta a otros índices, sigue algunos de ellos.</p></details>
+<details><summary>¿La lista también queda guardada?</summary><p>No. El caché de esta versión sirve para las páginas leídas; la lista se busca cada vez que la pides.</p></details>
 </div>
 <p class="analogia"><b>Como en el día a día:</b> mirar el índice del libro antes de abrir un capítulo.</p>
 <p class="guarde"><span>Recuerda esto</span> Primero el índice, después la lectura.</p>
 </article>
 
-
-
-
-
 <article class="parte" id="parte-3" aria-labelledby="p3h">
 <div class="p-topo"><div>
-<h3 class="p-tit" id="p3h">¿Cómo aprovecha un agente lo que leyó otro?</h3>
+<h3 class="p-tit" id="p3h">¿Cómo aprovecha un agente lo que otro ya leyó?</h3>
 <p class="resposta">Cada página leída queda en un archivo en esta computadora. <b>Quien pida la misma dirección en menos de 1 hora recibe la copia</b>, sea el mismo agente u otro conectado al mismo WebBridge.</p>
 </div><figure><img alt="Dos laptops reciben la misma hoja guardada en un cajón" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
+<div class="scan an an3" data-cena="5" data-ms="900"><div class="ctl"><span>El segundo agente toma la copia</span><button type="button" data-btn>Pausar</button></div>
+<div class="an-tres">
+<div class="an-cx" data-at="1"><p class="lbl">El agente 1 pide</p><div>va al sitio</div><div class="util" data-at="2">vino del sitio</div></div>
+<div class="an-cx" data-at="3"><p class="lbl">En esta computadora</p><div class="util">copia guardada</div><div>vale 1 hora</div></div>
+<div class="an-cx" data-at="4"><p class="lbl">El agente 2 pide</p><div>misma dirección</div><div class="util" data-at="5">vino de la copia guardada</div></div>
+</div>
+</div>
 <div class="lab">
 <h4>Cambia el segundo pedido y mira de dónde viene la página</h4>
-<div class="ops" data-grupo role="group" aria-label="Cuándo y cómo llega el segundo pedido"><button type="button" data-ver="logo">Minutos después</button><button type="button" data-ver="tarde">Después de 1 hora</button><button type="button" data-ver="nova">Pidiendo copia nueva</button><button type="button" data-ver="outro">En otra computadora</button></div>
+<div class="ops" data-grupo role="group" aria-label="Cuándo y cómo llega el segundo pedido"><button type="button" data-ver="logo">Minutos después</button><button type="button" data-ver="tarde">Después de 1 hora</button><button type="button" data-ver="nova">Pidiendo una copia nueva</button><button type="button" data-ver="outro">En otra computadora</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="logo"><h5>Viene de la caché</h5><p>La respuesta avisa que viene de la copia guardada y dice hace cuántos segundos se hizo.</p></div>
+<div class="cx" data-caso="logo"><h5>Viene de la caché</h5><p>La respuesta avisa que vino de la copia guardada y dice hace cuántos segundos se hizo.</p></div>
 <div class="cx" data-caso="tarde"><h5>Se descarga de nuevo</h5><p>La copia venció. El plazo de 1 hora se puede cambiar en cada pedido.</p></div>
-<div class="cx" data-caso="nova"><h5>Se descarga de nuevo</h5><p>Pediste antigüedad cero: el programa va al sitio y reemplaza la copia guardada.</p></div>
-<div class="cx" data-caso="outro"><h5>Se descarga de nuevo</h5><p>La caché no se sube a la nube. Cada computadora tiene la suya.</p></div>
+<div class="cx" data-caso="nova"><h5>Se descarga de nuevo</h5><p>Pediste edad cero: el programa va al sitio y reemplaza la copia guardada.</p></div>
+<div class="cx" data-caso="outro"><h5>Se descarga de nuevo</h5><p>La caché no va a la nube. Cada computadora tiene la suya.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">El segundo agente recibe la página sin descargarla</h4></div>
 <ol class="faz">
-<li><div><h5>Le pides a la IA</h5><p>“Registra WebBridge en mis agentes y lee la misma página en dos de ellos.”</p></div><div><h5>Aparece</h5><p>“Vino del sitio” en la primera lectura y “vino de la copia guardada” en la segunda. Lo vimos en la terminal; dentro de agentes reales todavía no se ha probado.</p></div><div><h5>Si algo sale mal</h5><p>Si las dos lecturas vinieron del sitio, revisa que usen el mismo kit y el mismo usuario.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Registra el WebBridge en mis agentes y lee la misma página en dos de ellos.”</p></div><div><h5>Aparece</h5><p>“Vino del sitio” en la primera lectura y “vino de la copia guardada” en la segunda. Lo vimos en la terminal; dentro de agentes reales todavía no se ha probado.</p></div><div><h5>Si algo sale mal</h5><p>Si las dos lecturas vinieron del sitio, revisa que usen el mismo kit y el mismo usuario.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
-<p>La noticia cambió hace diez minutos y Lia leyó la página hace media hora. ¿Qué hay que hacer?</p>
-<div class="ops"><button type="button" data-q="ok|Correcto. Antigüedad cero obliga a buscarla de nuevo.">Pedir una copia nueva</button><button type="button" data-q="No: la copia todavía sirve por media hora más.">Pedirla de nuevo, sin decir nada</button><button type="button" data-q="No hace falta: basta con pedir antigüedad cero.">Reinstalar el kit</button></div>
+<p>La noticia cambió hace diez minutos y Lia leyó la página hace media hora. ¿Qué hacer?</p>
+<div class="ops"><button type="button" data-q="ok|Correcto. La edad cero obliga a buscar de nuevo.">Pedir una copia nueva</button><button type="button" data-q="No: la copia todavía vale por media hora más.">Pedir de nuevo, sin decir nada</button><button type="button" data-q="No hace falta: basta con pedir edad cero.">Reinstalar el kit</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Más a fondo</h4>
 <details><summary>¿Y el mismo texto en dos direcciones?</summary><p>El programa compara el texto y avisa cuando es igual al de otra dirección ya guardada.</p></details>
-<details><summary>¿Se puede ver si está funcionando?</summary><p>Sí. El kit cuenta las lecturas: cuántas salieron de la caché, cuántas funcionaron y el tiempo promedio.</p></details>
+<details><summary>¿Se puede ver si está funcionando?</summary><p>Sí. El kit cuenta las lecturas: cuántas salieron de la caché, cuántas salieron bien y el tiempo promedio.</p></details>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> la fotocopia que ya está en la mesa: nadie vuelve a la biblioteca hasta que quede vieja.</p>
+<p class="analogia"><b>Como en el día a día:</b> la fotocopia que ya está sobre la mesa: nadie vuelve a la biblioteca, hasta que la copia queda vieja.</p>
 <p class="guarde"><span>Recuerda esto</span> Misma computadora, misma dirección, menos de 1 hora: llega lista.</p>
 </article>
 
@@ -703,6 +751,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <tr><th>3 · Reutilizar</th><td data-c="Tú entregas">la misma dirección</td><td data-c="Tú recibes">la copia guardada</td></tr>
 </tbody></table></div></div>
 </div></section>
+
+
 
 
 
@@ -755,11 +805,15 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 <!-- SEM-IA: o código não chama nenhum modelo de IA nem API paga (webbridge/*.py só usa a web e um banco local) -->
 
+
+
 <section id="quanto-custa"><div class="wrap">
 <p class="kicker">Cuánto cuesta</p>
 <h2>El kit es gratis y no cobra por uso</h2>
 <p class="sub">WebBridge no usa IA ni un servicio de pago para leer. Necesitas una computadora con internet y, para que un agente haga las solicitudes, la suscripción que este ya exige (consulta el precio en el sitio oficial). El texto que recibe el agente cuenta para su límite de uso.</p>
 </div></section>
+
+
 
 
 
@@ -790,6 +844,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
 <section id="kit"><div class="wrap">
 <p class="kicker">Qué incluye el kit</p>
 <h2>Todo lo que recibes, en una lista</h2>
@@ -809,6 +865,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ul></div>
 </div>
 </div></section>
+
+
 
 
 
@@ -842,9 +900,13 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>Mira el proyecto en video</h2>
+
+
 
 
 
@@ -873,6 +935,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Preguntas</p>
 <h2>Preguntas antes de empezar</h2>
@@ -884,6 +948,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <details><summary>¿De dónde salió el proyecto?</summary><p>De la propuesta INEMA WebBridge. El lector con protección de red vino de otro proyecto de INEMA, <a href="https://github.com/inematds/pagina-limpa" target="_blank" rel="noopener">pagina-limpa</a>.</p></details>
 </div>
 </div></div></section>
+
+
 
 
 
