@@ -15,6 +15,8 @@ no abre el navegador. Necesita Python 3.10 o más reciente.
 
 Guía completa, sin nada técnico: **https://inematds.github.io/webbridge/guia/es/**
 
+🎬 Video: [Descárgalo una sola vez: lo que un agente de IA leyó, otro lo recibe listo](https://www.youtube.com/watch?v=W-dWQX_qnSo) (Short, 38 s, en portugués)
+
 Construir desde cero: [PLAYBOOK.es.md](PLAYBOOK.es.md)
 
 ## Pídeselo a tu IA

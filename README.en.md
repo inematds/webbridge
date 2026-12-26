@@ -15,6 +15,8 @@ does not open a browser. It needs Python 3.10 or newer.
 
 Complete guide, with nothing technical: **https://inematds.github.io/webbridge/guia/en/**
 
+🎬 Video: [Download once: what one AI agent read, the next one gets ready-made](https://www.youtube.com/watch?v=W-dWQX_qnSo) (Short, 38 s, in Portuguese)
+
 Build from scratch: [PLAYBOOK.en.md](PLAYBOOK.en.md)
 
 ## Ask your AI
