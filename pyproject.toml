@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webbridge"
+version = "1.0.0"
+description = "Leitura da web com cache compartilhado entre agentes de IA (CLI, API local e MCP)."
+requires-python = ">=3.10"
+dependencies = ["trafilatura>=2,<3"]
+
+[project.scripts]
+webbridge = "webbridge.__main__:main"
+
+[tool.setuptools]
+packages = ["webbridge"]

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.db*
+*.egg-info/
+handoffs/
+longrun/
+build/
